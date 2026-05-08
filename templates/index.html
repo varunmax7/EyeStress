@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Eyestress - Eye Care & Relaxation</title>
+    <meta name="description" content="Build healthier screen habits and exercise your eye muscles with Eyestress.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <div class="overlay"></div>
+    <div class="container">
+        <header>
+            <h1><span class="logo-icon">👁️</span> Eyestress</h1>
+            <p>Soothe your eyes, protect your vision.</p>
+        </header>
+
+        <nav class="tabs">
+            <button class="tab-btn active" data-target="timer-section">20-20-20 Timer</button>
+            <button class="tab-btn" data-target="workout-section">Eye Workouts</button>
+        </nav>
+
+        <main>
+            <!-- Timer Section -->
+            <section id="timer-section" class="tab-content active">
+                <div class="card glass">
+                    <h2>20-20-20 Rule</h2>
+                    <p class="rule-desc">Every 20 minutes, look at something 20 feet away for 20 seconds.</p>
+                    
+                    <div class="timer-container">
+                        <svg class="progress-ring" width="240" height="240">
+                            <circle class="progress-ring__circle-bg" stroke="rgba(255,160,122,0.1)" stroke-width="12" fill="transparent" r="110" cx="120" cy="120"/>
+                            <circle class="progress-ring__circle" stroke="#ffb480" stroke-width="12" fill="transparent" r="110" cx="120" cy="120"/>
+                        </svg>
+                        <div class="time-display" id="time-display">20:00</div>
+                    </div>
+
+                    <div class="controls">
+                        <button id="start-btn" class="btn primary-btn">Start Session</button>
+                        <button id="reset-btn" class="btn secondary-btn">Reset</button>
+                    </div>
+
+                    <div class="notification-toggle">
+                        <label class="switch">
+                            <input type="checkbox" id="notify-toggle">
+                            <span class="slider round"></span>
+                        </label>
+                        <span>Enable Browser Notifications</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Workout Section -->
+            <section id="workout-section" class="tab-content">
+                <div class="card glass">
+                    <h2>Guided Exercises</h2>
+                    <p class="rule-desc">Follow the animated guide to relax your eye muscles.</p>
+
+                    <div class="workout-options">
+                        <button class="btn secondary-btn workout-btn" data-type="figure-8">Figure 8 Tracking</button>
+                        <button class="btn secondary-btn workout-btn" data-type="near-far">Near-Far Focus</button>
+                    </div>
+
+                    <div class="workout-arena" id="workout-arena">
+                        <div class="workout-placeholder">Select a workout to begin</div>
+                        <div class="dot" id="workout-dot"></div>
+                        <div class="instruction-text" id="workout-instruction"></div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+    
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>
